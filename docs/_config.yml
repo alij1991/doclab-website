@@ -1,0 +1,18 @@
+# Minimal Jekyll config for GitHub Pages.
+#
+# `theme` picks one of GitHub's supported themes; we use the
+# "Cayman" theme because it ships a clean readable layout with
+# zero customization required. If we ever want custom CSS we'd
+# move to a sibling repo with a fork of the theme.
+#
+# `title` + `description` populate the rendered page <head> so
+# the privacy URL has decent OpenGraph metadata when shared.
+
+title: "DocLab — Public Documentation"
+description: >
+  Public privacy policy + support docs for DocLab, a
+  cross-platform desktop PDF editor for Windows + macOS.
+theme: jekyll-theme-cayman
+url: "https://alij1991.github.io"
+baseurl: "/doclab-website"
+show_downloads: false
