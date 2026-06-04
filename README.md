@@ -1,48 +1,23 @@
-# DocLab — Public Documentation Site
+# DocLab — website
 
-This repo hosts the **public privacy policy** for
-[DocLab](https://github.com/alij1991/doclab) (private source repo)
-and is published as a static site via GitHub Pages.
+The public website for **DocLab**, a fast, private PDF editor for
+Windows and macOS. Published with GitHub Pages from the `docs/` folder.
 
-The DocLab app itself is closed-source and distributed through the
-Microsoft Store + Mac App Store. Their submission forms require
-publicly-reachable privacy + support URLs even when the source repo
-is private — that's what this repo serves.
+## Pages
 
-## What's here
+- `docs/index.md` — product landing page
+- `docs/getting-started.md` — getting-started / how-to guide
+- `docs/privacy.md` — privacy policy (the URL the store listings link to)
+- `docs/_config.yml` — GitHub Pages (Jekyll) config
 
-- `docs/index.md` — landing page that redirects readers to the
-  privacy policy
-- `docs/privacy.md` — the canonical DocLab privacy policy, kept in
-  sync with `docs/privacy.md` in the main DocLab source repo
-- `docs/_config.yml` — minimal Jekyll config so GitHub Pages renders
-  the markdown with its built-in theme
+## Live URLs
 
-## Live URL
+- Home: <https://alij1991.github.io/doclab-website/>
+- Getting started: <https://alij1991.github.io/doclab-website/getting-started>
+- Privacy: <https://alij1991.github.io/doclab-website/privacy>
 
-Privacy policy: <https://alij1991.github.io/doclab-website/privacy>
+## Updating
 
-Both the Microsoft Store and Mac App Store listings link to the
-above URL in their privacy-policy field.
-
-## Updating the privacy policy
-
-The source of truth is `docs/privacy.md` in the
-[doclab source repo](https://github.com/alij1991/doclab). When that
-file changes, copy the new version here, commit, and push — Pages
-republishes within ~1 min.
-
-## Why a separate repo
-
-The main `doclab` repo is private (proprietary source). Microsoft
-Store + Mac App Store require the privacy URL to be public AND
-stable across submission edits, so a public mirror is the cleanest
-solution. Putting the mirror in the source repo would require
-flipping the source repo public, which would defeat the proprietary
-license.
-
-## Issues + contact
-
-Privacy questions: <https://github.com/alij1991/doclab/issues>
-(the private repo's issue tracker is publicly reachable; tag
-issues with `privacy`).
+Edit the markdown in `docs/`, commit, and push — GitHub Pages
+republishes within about a minute. Keep `docs/privacy.md` in sync with
+the canonical copy in the app's repo.

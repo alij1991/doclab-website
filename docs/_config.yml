@@ -8,10 +8,10 @@
 # `title` + `description` populate the rendered page <head> so
 # the privacy URL has decent OpenGraph metadata when shared.
 
-title: "DocLab — Public Documentation"
+title: "DocLab — fast, private PDF editor"
 description: >
-  Public privacy policy + support docs for DocLab, a
-  cross-platform desktop PDF editor for Windows + macOS.
+  DocLab is a polished desktop PDF editor for Windows and macOS. View,
+  annotate, sign, redact, OCR, and combine PDFs — all on your device.
 theme: jekyll-theme-cayman
 url: "https://alij1991.github.io"
 baseurl: "/doclab-website"
