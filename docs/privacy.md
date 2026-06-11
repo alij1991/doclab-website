@@ -189,9 +189,9 @@ acceptance of the new policy.
 For privacy questions, opt-out requests, or data-deletion
 requests:
 
-- **GitHub Issues** (preferred): <https://github.com/alij1991/doclab/issues>
-  — even though the source repo is private, the issue tracker is
-  reachable. Mark privacy-related issues with the `privacy` label.
+- **GitHub Issues** (preferred): <https://github.com/alij1991/doclab-website/issues>
+  — our public issue tracker. Mark privacy-related issues with the
+  `privacy` label.
 - **Microsoft Store / Mac App Store listing** support links
 
 Response time goal: within 30 days for GDPR/CCPA requests; within

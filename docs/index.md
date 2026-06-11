@@ -60,7 +60,7 @@ Store links will appear here as soon as each listing is live.
 ## Support
 
 Questions, bug reports, and feature requests live on the
-**[DocLab issue tracker](https://github.com/alij1991/doclab/issues)**.
+**[DocLab issue tracker](https://github.com/alij1991/doclab-website/issues)**.
 Inside the app, **Help → Report an Issue** pre-fills your version and OS.
 
 ---

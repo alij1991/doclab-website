@@ -85,5 +85,5 @@ rectangle drawn on top — and can strip hidden metadata in the same step.
 
 ---
 
-Need a hand? **[File an issue](https://github.com/alij1991/doclab/issues)**
+Need a hand? **[File an issue](https://github.com/alij1991/doclab-website/issues)**
 or use **Help → Report an Issue** inside the app.
