@@ -3,229 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DocLab — a free, private PDF editor for Windows</title>
-<meta name="description" content="DocLab is a fast, private PDF editor for Windows — view, annotate, sign, merge, redact, and OCR your PDFs free and entirely on your device. Or use the free online tools at doc-lab.net, right in your browser. No account, no uploads.">
+<title>DocLab — moved to doc-lab.net</title>
+<meta name="description" content="DocLab has a new home at doc-lab.net — a free, private PDF editor for Windows plus free in-browser PDF tools.">
+<link rel="canonical" href="https://doc-lab.net/">
+<meta http-equiv="refresh" content="0; url=https://doc-lab.net/">
+<meta name="robots" content="noindex">
 <link rel="icon" href="assets/doclab-icon.png">
-<meta property="og:title" content="DocLab — a free, private PDF editor for Windows">
-<meta property="og:description" content="View, annotate, sign, merge, redact, and OCR PDFs — free, and entirely on your device. No account, no uploads.">
-<meta property="og:image" content="assets/doclab-icon.png">
-<meta property="og:type" content="website">
 <meta name="theme-color" content="#5B5BD6">
 <style>
-  :root{
-    --bg:#0b0b12; --bg2:#0f0f1a; --card:rgba(255,255,255,.04);
-    --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
-    --fg:#ececf3; --muted:#a3a3b8; --brand:#7c6cff; --brand2:#a855f7;
-    --ok:#34d399; --radius:16px; --maxw:1100px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html,body{height:100%}
   body{
-    margin:0; background:var(--bg); color:var(--fg);
+    margin:0; background:#0b0b12; color:#ececf3;
     font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
+    display:flex; align-items:center; justify-content:center; text-align:center; padding:24px;
   }
-  a{color:inherit; text-decoration:none}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
-  .grad{background:linear-gradient(120deg,var(--brand),var(--brand2)); -webkit-background-clip:text; background-clip:text; color:transparent}
-
-  /* nav */
-  header{position:sticky; top:0; z-index:10; backdrop-filter:blur(12px);
-    background:rgba(11,11,18,.72); border-bottom:1px solid var(--line)}
-  nav{display:flex; align-items:center; gap:16px; height:64px}
-  .brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px}
-  .brand img{width:30px; height:30px; border-radius:8px}
-  nav .links{margin-left:auto; display:flex; align-items:center; gap:26px}
-  nav .links a{color:var(--muted); font-size:14.5px}
-  nav .links a:hover{color:var(--fg)}
-  .btn{display:inline-flex; align-items:center; gap:8px; padding:11px 18px;
-    border-radius:12px; font-weight:600; font-size:14.5px; border:1px solid transparent; cursor:pointer}
-  .btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand2)); color:#fff;
-    box-shadow:0 8px 30px rgba(124,108,255,.35)}
-  .btn-primary:hover{filter:brightness(1.07)}
-  .btn-ghost{border-color:var(--line2); color:var(--fg)}
-  .btn-ghost:hover{background:var(--card)}
-  nav .links a.nav-cta{color:#fff}
-  @media(max-width:720px){ nav .links a:not(.nav-cta){display:none} }
-
-  /* hero */
-  .hero{position:relative; overflow:hidden; padding:96px 0 72px; text-align:center}
-  .hero::before{content:""; position:absolute; inset:-200px 0 auto 0; height:600px;
-    background:radial-gradient(60% 80% at 50% 0%, rgba(124,108,255,.30), transparent 70%); pointer-events:none}
-  .hero .icon{width:96px; height:96px; border-radius:24px; margin:0 auto 28px;
-    box-shadow:0 20px 60px rgba(124,108,255,.45); display:block}
-  .hero h1{font-size:clamp(34px,6vw,60px); line-height:1.05; letter-spacing:-1.5px; margin:0 0 18px; font-weight:800}
-  .hero p.sub{font-size:clamp(17px,2.4vw,21px); color:var(--muted); max-width:680px; margin:0 auto 30px}
-  .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
-  .badges{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:30px}
-  .badge{font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:6px 14px; background:var(--card)}
-  .badge b{color:var(--fg); font-weight:600}
-
-  /* sections */
-  section{padding:72px 0}
-  .eyebrow{color:var(--brand); font-weight:700; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; margin:0 0 10px}
-  h2{font-size:clamp(26px,4vw,38px); letter-spacing:-.8px; margin:0 0 14px; font-weight:800}
-  .lead{color:var(--muted); max-width:640px; font-size:17px}
-  .center{text-align:center} .center .lead{margin:0 auto}
-
-  /* features */
-  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:42px}
-  @media(max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} }
-  @media(max-width:600px){ .grid{grid-template-columns:1fr} }
-  .feature{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px;
-    transition:border-color .2s, transform .2s}
-  .feature:hover{border-color:var(--line2); transform:translateY(-3px)}
-  .feature .ico{width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(135deg,rgba(124,108,255,.25),rgba(168,85,247,.18)); border:1px solid var(--line2); margin-bottom:16px; font-size:22px}
-  .feature h3{margin:0 0 8px; font-size:18px}
-  .feature p{margin:0; color:var(--muted); font-size:14.5px}
-
-  /* privacy band */
-  .band{background:linear-gradient(120deg,rgba(124,108,255,.10),rgba(168,85,247,.07));
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-  .band .inner{display:flex; gap:40px; align-items:center; flex-wrap:wrap}
-  .band .inner>div{flex:1; min-width:280px}
-  .pill-list{list-style:none; padding:0; margin:18px 0 0; display:grid; gap:12px}
-  .pill-list li{display:flex; gap:12px; align-items:flex-start; color:var(--muted)}
-  .pill-list .dot{color:var(--ok); font-weight:800}
-
-  /* faq */
-  details{border:1px solid var(--line); border-radius:12px; padding:0 20px; margin-bottom:12px; background:var(--card)}
-  details[open]{border-color:var(--line2)}
-  summary{cursor:pointer; padding:18px 0; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:16px}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+"; color:var(--brand); font-size:22px; line-height:1}
-  details[open] summary::after{content:"\2212"}
-  details p{margin:0 0 18px; color:var(--muted)}
-
-  /* final cta */
-  .final{text-align:center}
-  .final .box{background:linear-gradient(120deg,rgba(124,108,255,.16),rgba(168,85,247,.12));
-    border:1px solid var(--line2); border-radius:24px; padding:56px 28px}
-
-  footer{border-top:1px solid var(--line); padding:36px 0; color:var(--muted); font-size:14px}
-  footer .row{display:flex; gap:24px; flex-wrap:wrap; align-items:center}
-  footer .row a{color:var(--muted)} footer .row a:hover{color:var(--fg)}
-  footer .sp{margin-left:auto}
+  .card{max-width:520px}
+  img{width:56px; height:56px; border-radius:14px; margin-bottom:16px}
+  h1{font-size:24px; margin:0 0 10px}
+  p{color:#a3a3b8; margin:0 0 22px}
+  a.btn{display:inline-block; padding:12px 22px; border-radius:12px; font-weight:600;
+    background:linear-gradient(120deg,#7c6cff,#a855f7); color:#fff; text-decoration:none}
+  a.plain{color:#7c6cff; text-decoration:none}
 </style>
+<script>window.location.replace("https://doc-lab.net/");</script>
 </head>
 <body>
-
-<header>
-  <div class="wrap"><nav>
-    <a class="brand" href="#top"><img src="assets/doclab-icon.png" alt="DocLab"> DocLab</a>
-    <div class="links">
-      <a href="#features">Features</a>
-      <a href="#privacy">Privacy</a>
-      <a href="getting-started.html">Guide</a>
-      <a href="https://doc-lab.net" target="_blank" rel="noopener">Online tools</a>
-      <a class="nav-cta btn btn-primary" href="https://apps.microsoft.com/detail/9MV6R84RVKCZ" target="_blank" rel="noopener">Get it free</a>
-    </div>
-  </nav></div>
-</header>
-
-<a id="top"></a>
-<section class="hero">
-  <div class="wrap">
-    <img class="icon" src="assets/doclab-icon.png" alt="DocLab icon">
-    <h1>The <span class="grad">private</span> PDF editor for Windows</h1>
-    <p class="sub">View, annotate, sign, merge, redact, and OCR your PDFs — <b>free</b>, and entirely on your device. No account. No uploads. No cloud.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9MV6R84RVKCZ" target="_blank" rel="noopener">Get it free on Microsoft Store →</a>
-      <a class="btn btn-ghost" href="https://doc-lab.net" target="_blank" rel="noopener">Use it free online →</a>
-    </div>
-    <div class="badges">
-      <span class="badge"><b>Free</b></span>
-      <span class="badge"><b>No account</b></span>
-      <span class="badge"><b>Nothing uploaded</b></span>
-      <span class="badge">Windows 10 / 11</span>
-    </div>
+  <div class="card">
+    <img src="assets/doclab-icon.png" alt="DocLab">
+    <h1>DocLab has moved</h1>
+    <p>Our site now lives at <strong>doc-lab.net</strong>. Redirecting you now…</p>
+    <p><a class="btn" href="https://doc-lab.net/">Go to doc-lab.net →</a></p>
+    <p style="margin-top:18px"><a class="plain" href="https://doc-lab.net/privacy">Privacy policy</a> · <a class="plain" href="https://doc-lab.net/getting-started">Getting started</a></p>
   </div>
-</section>
-
-<section id="features">
-  <div class="wrap center">
-    <p class="eyebrow">Everything you need</p>
-    <h2>One clean app for everyday PDF work</h2>
-    <p class="lead">All of it runs locally on your machine — fast, and private by design.</p>
-    <div class="grid">
-      <div class="feature"><div class="ico">✏️</div><h3>Annotate</h3><p>Highlight, underline, sticky notes, free text, shapes, arrows, and free-hand ink — snapped neatly to your text.</p></div>
-      <div class="feature"><div class="ico">🗂️</div><h3>Organize &amp; merge</h3><p>Reorder, rotate, insert, split, and extract pages — or combine many PDFs into one.</p></div>
-      <div class="feature"><div class="ico">🔎</div><h3>On-device OCR</h3><p>Turn scans and photos into searchable PDFs using your PC's built-in text recognition. No setup, no internet.</p></div>
-      <div class="feature"><div class="ico">🔒</div><h3>True redaction</h3><p>Permanently remove text and images — a real deletion, not a black box drawn on top — and strip hidden metadata.</p></div>
-      <div class="feature"><div class="ico">🖼️</div><h3>Images → PDF</h3><p>Drop in pictures or scans and get a tidy, searchable PDF in seconds.</p></div>
-      <div class="feature"><div class="ico">✍️</div><h3>Sign</h3><p>Draw or import a signature and stamp it across one page or many.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="privacy">
-  <div class="wrap inner">
-    <div>
-      <p class="eyebrow">Private by design</p>
-      <h2>Your files never leave your device</h2>
-      <p class="lead">DocLab is local-first. PDFs you open, edit, and save stay on your computer — there's no account and nothing is uploaded to a server.</p>
-    </div>
-    <div>
-      <ul class="pill-list">
-        <li><span class="dot">✓</span> No sign-in, no subscription, no cloud storage.</li>
-        <li><span class="dot">✓</span> Edits and saves happen entirely on your machine.</li>
-        <li><span class="dot">✓</span> Saves are atomic — an interrupted save never corrupts your file.</li>
-        <li><span class="dot">✓</span> The only optional network use is a version check and opt-in, anonymized crash reports — both off by default. <a href="privacy/" style="color:var(--brand)">Read the privacy policy →</a></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="online">
-  <div class="wrap center">
-    <p class="eyebrow">No install needed</p>
-    <h2>Use DocLab right in your browser</h2>
-    <p class="lead" style="margin:0 auto">Quick PDF jobs without installing anything — edit, merge, split, rotate, organize, add page numbers, watermark, annotate, and convert to/from images. 100% in your browser; nothing is uploaded.</p>
-    <div class="cta-row" style="margin-top:30px">
-      <a class="btn btn-primary" href="https://doc-lab.net" target="_blank" rel="noopener">Open the free online editor →</a>
-    </div>
-    <p class="lead" style="margin:18px auto 0; font-size:14.5px">Works on any device — Windows, Mac, Linux, and mobile. For OCR, true redaction, and text editing, get the desktop app.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap center">
-    <p class="eyebrow">Questions</p>
-    <h2>Good to know</h2>
-  </div>
-  <div class="wrap" style="max-width:760px; margin-top:34px">
-    <details open><summary>Is DocLab free?</summary><p>Yes — DocLab is free on the Microsoft Store. No account, no subscription, no in-app purchases.</p></details>
-    <details><summary>Does it upload my files anywhere?</summary><p>No. Everything happens on your device. There's no cloud and no server processing — opening, editing, and saving are all local.</p></details>
-    <details><summary>What do I need to run it?</summary><p>Windows 10 or 11. Install it from the Microsoft Store and you're ready to go.</p></details>
-    <details><summary>Is there a Mac version?</summary><p>A macOS version is in the works. For now the desktop app is Windows-only — but the <a href="https://doc-lab.net" target="_blank" rel="noopener" style="color:var(--brand)">free online tools</a> work on any device, including Mac.</p></details>
-    <details><summary>Can I use it without installing?</summary><p>Yes — the free <a href="https://doc-lab.net" target="_blank" rel="noopener" style="color:var(--brand)">online editor at doc-lab.net</a> runs entirely in your browser (edit, merge, split, rotate, organize, page numbers, watermark, annotate, and image conversion). Nothing is uploaded. The desktop app adds OCR, true redaction, and text editing.</p></details>
-    <details><summary>How do I get help or report a bug?</summary><p>Open an issue on our <a href="https://github.com/alij1991/doclab-website/issues" target="_blank" rel="noopener" style="color:var(--brand)">public issue tracker</a>, or use <b>Help → Report an Issue</b> inside the app.</p></details>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap">
-    <div class="box">
-      <h2>Ready to edit PDFs the private way?</h2>
-      <p class="lead" style="margin:0 auto 26px">Free on the Microsoft Store for Windows 10 and 11.</p>
-      <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9MV6R84RVKCZ" target="_blank" rel="noopener">Get DocLab free →</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap row">
-    <a class="brand" href="#top"><img src="assets/doclab-icon.png" alt="" style="width:22px;height:22px;border-radius:6px"> DocLab</a>
-    <span class="sp"></span>
-    <a href="getting-started.html">Getting started</a>
-    <a href="privacy/">Privacy</a>
-    <a href="https://doc-lab.net" target="_blank" rel="noopener">Online tools</a>
-    <a href="https://github.com/alij1991/doclab-website/issues" target="_blank" rel="noopener">Support</a>
-    <a href="https://apps.microsoft.com/detail/9MV6R84RVKCZ" target="_blank" rel="noopener">Microsoft Store</a>
-  </div>
-  <div class="wrap" style="margin-top:16px">© 2026 Ali Javdani Rikhtehgar. All rights reserved.</div>
-</footer>
-
 </body>
 </html>
